@@ -1155,6 +1155,23 @@
             75% { transform: scale(1.2) rotate(4deg); }
             100% { transform: scale(1.28) rotate(0deg); }
         }
+
+        /* ====== OPRAVY: VIDEA, BUDKA, METEO, 360° ====== */
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
+        .video-card { background: var(--bg-card); border: 2px solid var(--text-dark); border-radius: 18px 22px 16px 20px; padding: 0.9rem; box-shadow: 4px 4px 0 var(--brand-green); }
+        .video-card video { width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #000; display: block; }
+        .video-card h4 { margin: 0.7rem 0 0.2rem; font-size: 1.02rem; font-weight: 800; color: var(--text-dark); }
+        .video-card small { color: var(--text-muted); }
+        .info-note { background: var(--brand-green-soft); border: 2px dashed var(--brand-green); border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1.4rem; font-size: 0.93rem; color: var(--text-dark); }
+        .stream-frame { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; border: 2px solid var(--brand-green); background: #0b1320; }
+        .stream-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .meteo-status { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+        .meteo-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+        .meteo-photos img { width: 100%; border-radius: 14px; border: 2px solid var(--text-dark); display: block; }
+        .pano-view { position: relative; width: 100%; height: clamp(280px, 55vh, 520px); border-radius: 20px; overflow: hidden; border: 2px solid var(--text-dark); background-color: #0f172a; background-repeat: repeat-x; background-size: auto 100%; cursor: grab; touch-action: pan-y; user-select: none; }
+        .pano-view.dragging { cursor: grabbing; }
+        .pano-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(0,0,0,0.6); color: #fff; padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; pointer-events: none; }
+        .pano-controls { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
     </style>
 </head>
 <body class="intro-running">
@@ -1443,56 +1460,106 @@
                 <h3 class="section-title" style="margin-bottom: 0;">📺 Školní Televize</h3>
                 <button class="btn-link btn-secondary" onclick="switchSection('uvod')">🏠 Zpět na přehled</button>
             </div>
-            <div class="media-embed-box">
-                <span class="media-badge">🔴 ŠKOLNÍ VYSÍLÁNÍ</span>
-                <h4 style="font-size: 1.35rem; font-weight: 800;">Vysílání a videoarchiv Školní TV</h4>
-                <p style="color: #cbd5e1; max-width: 560px; font-size: 0.95rem;">
-                    Reportáže z akcí školy, rozhovory s učiteli a žákovské videoprojekty.
-                </p>
-                <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link" style="margin-top: 0.5rem;">
-                    ▶ Otevřít videoarchiv školy
-                </a>
+            <div class="info-note">🎬 Reportáže z akcí školy, rozhovory a žákovské videoprojekty. Klikni na ▶ a video se přehraje přímo tady.</div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <video controls preload="metadata" playsinline src="https://www.zakovskyweb.cz/wp-content/uploads/2026/03/1773314719876_original-9bb752c8-a727-43ab-8bc2-f85608dccedb.mp4#t=0.5"></video>
+                    <h4>Reportáž Školní TV</h4>
+                    <small>📅 Březen 2026</small>
+                </div>
+                <div class="video-card">
+                    <video controls preload="metadata" playsinline src="https://www.zakovskyweb.cz/wp-content/uploads/2026/01/Video-etika.mp4#t=0.5"></video>
+                    <h4>Video – Etika</h4>
+                    <small>📅 Leden 2026</small>
+                </div>
+                <div class="video-card">
+                    <video controls preload="metadata" playsinline src="https://www.zakovskyweb.cz/wp-content/uploads/2025/10/difuze_9.mp4#t=0.5"></video>
+                    <h4>Difúze – projekt 9. třídy</h4>
+                    <small>📅 Říjen 2025</small>
+                </div>
+                <div class="video-card">
+                    <video controls preload="metadata" playsinline src="https://www.zakovskyweb.cz/wp-content/uploads/2025/06/MicrosoftTeams-video.mp4#t=0.5"></video>
+                    <h4>Videozáznam ze školního roku</h4>
+                    <small>📅 Červen 2025</small>
+                </div>
+                <div class="video-card">
+                    <video controls preload="metadata" playsinline src="https://www.zakovskyweb.cz/wp-content/uploads/2026/03/Zaznam-2026-03-26-111317-1.mp4#t=0.5"></video>
+                    <h4>Záznam 26. 3. 2026 – část 1</h4>
+                    <small>📅 Březen 2026</small>
+                </div>
+                <div class="video-card">
+                    <video controls preload="metadata" playsinline src="https://www.zakovskyweb.cz/wp-content/uploads/2026/03/Zaznam-2026-03-26-112022.mp4#t=0.5"></video>
+                    <h4>Záznam 26. 3. 2026 – část 2</h4>
+                    <small>📅 Březen 2026</small>
+                </div>
+                <div class="video-card">
+                    <video controls preload="metadata" playsinline src="https://www.zakovskyweb.cz/wp-content/uploads/2026/03/Zaznam-2026-03-26-113118.mp4#t=0.5"></video>
+                    <h4>Záznam 26. 3. 2026 – část 3</h4>
+                    <small>📅 Březen 2026</small>
+                </div>
+                <div class="video-card">
+                    <video controls preload="metadata" playsinline src="https://www.zakovskyweb.cz/wp-content/uploads/2026/03/Zaznam-2026-03-26-113453.mp4#t=0.5"></video>
+                    <h4>Záznam 26. 3. 2026 – část 4</h4>
+                    <small>📅 Březen 2026</small>
+                </div>
             </div>
         </div>
 
         <!-- TAB: PTAČÍ BUDKA -->
         <div id="ptaci-budka" class="tab-content">
-            <h3 class="section-title">🐦 Živý přenos z ptačí budky 24/7</h3>
-            <div class="media-embed-box">
-                <span class="media-badge" style="background:#15803d; border-color:#0f5127;">🟢 ONLINE KAMERA</span>
-                <h4 style="font-size: 1.35rem; font-weight: 800;">Živý stream hnízdění</h4>
-                <p style="color: #cbd5e1; max-width: 580px; font-size: 0.95rem;">
-                    Kamera je umístěna v ptačí budce před budovou Komenského v rámci projektu Školní zahrady.
-                </p>
-                <button class="btn-link" onclick="alert('Stream se načítá v plné dostupné kvalitě.')">🔄 Obnovit přenos</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem;">
+                <h3 class="section-title" style="margin-bottom: 0;">🐦 Přenos z ptačí budky</h3>
+                <button class="btn-link btn-secondary" onclick="switchSection('uvod')">🏠 Zpět na přehled</button>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 1.2rem;">
+                Ptačí budka byla zprovozněna v roce 2026 v rámci projektu <strong>Rekonstrukce školní zahrady</strong>, podpořeného programem IROP. Je umístěna před budovou Komenského.
+            </p>
+            <div class="stream-frame" id="budkaFrame"></div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem;">
+                <button class="btn-link" onclick="loadBirdStream(true)">🔄 Obnovit přenos</button>
+                <a class="btn-link btn-secondary" id="budkaYoutubeLink" href="#" target="_blank" rel="noopener noreferrer">▶ Otevřít na YouTube ↗</a>
             </div>
         </div>
 
         <!-- TAB: METEOSTANICE -->
         <div id="skolni-meteostanice" class="tab-content">
-            <h3 class="section-title">🌤️ Meteorologická stanice ZŠ</h3>
-            <p style="color: var(--text-muted); margin-bottom: 1.4rem;">Měření v reálném čase ze střešní jednotky na Palackého náměstí.</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                <h3 class="section-title" style="margin-bottom: 0;">🌤️ Školní meteostanice</h3>
+                <button class="btn-link btn-secondary" onclick="switchSection('uvod')">🏠 Zpět na přehled</button>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.6rem;">
+                Meteostanice byla zprovozněna v roce 2026 v rámci projektu <strong>Rekonstrukce školní zahrady</strong> (program IROP). Je umístěna mezi budovami Náměstí a Na Lávkách.
+            </p>
+            <div class="meteo-status" id="meteoStatus">⏳ Načítám aktuální počasí…</div>
             <div class="meteo-grid">
                 <div class="meteo-card">
                     <h4>🌡️ Teplota</h4>
-                    <div class="meteo-value" id="meteoTemp">21.5 °C</div>
-                    <small style="color: var(--text-muted);">Pocitová: 20.8 °C</small>
+                    <div class="meteo-value" id="meteoTemp">– °C</div>
+                    <small style="color: var(--text-muted);" id="meteoFeels">Pocitová: –</small>
                 </div>
                 <div class="meteo-card">
                     <h4>💧 Relativní vlhkost</h4>
-                    <div class="meteo-value" id="meteoHumidity">54 %</div>
-                    <small style="color: var(--text-muted);">Rosný bod: 11.2 °C</small>
+                    <div class="meteo-value" id="meteoHumidity">– %</div>
+                    <small style="color: var(--text-muted);" id="meteoDew">Rosný bod: –</small>
                 </div>
                 <div class="meteo-card">
                     <h4>💨 Rychlost větru</h4>
-                    <div class="meteo-value" id="meteoWind">12 km/h</div>
-                    <small style="color: var(--text-muted);">Směr: Jihozápadní</small>
+                    <div class="meteo-value" id="meteoWind">– km/h</div>
+                    <small style="color: var(--text-muted);" id="meteoWindDir">Směr: –</small>
                 </div>
                 <div class="meteo-card">
                     <h4>⏱️ Tlak vzduchu</h4>
-                    <div class="meteo-value">1018 hPa</div>
-                    <small style="color: var(--text-muted);">Stabilní tendence</small>
+                    <div class="meteo-value" id="meteoPressure">– hPa</div>
+                    <small style="color: var(--text-muted);" id="meteoTrend">Tendence: –</small>
                 </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <button class="btn-link" onclick="loadMeteo()">🔄 Aktualizovat</button>
+                <a class="btn-link btn-orange" href="https://www.wunderground.com/dashboard/pws/IKOSTE130" target="_blank" rel="noopener noreferrer">📈 Data přímo ze školní stanice (IKOSTE130) ↗</a>
+            </div>
+            <div class="meteo-photos">
+                <img src="https://www.zakovskyweb.cz/wp-content/uploads/2026/06/319250d0-37d5-4dcb-9aa2-bf2d3403889c-1.jpg" alt="Školní meteostanice" loading="lazy">
+                <img src="https://www.zakovskyweb.cz/wp-content/uploads/2026/06/5c1ca8cf-57e7-40b7-b898-5c9bb2d79365.jpg" alt="Školní meteostanice – detail" loading="lazy">
             </div>
         </div>
 
@@ -2335,42 +2402,32 @@ V pátek je tu konečně rodičovský ples</div>
         <div id="virtualni-prohlidka" class="tab-content">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
                 <div>
-                    <h3 class="section-title" style="margin-bottom: 0.2rem;">🌐 360° Virtuální prohlídka & Fotoaparát</h3>
-                    <p class="doodle-font" style="font-size: 1.25rem; color: var(--brand-green);">Panoramatické pohledy do školního areálu, učeben a tělocvičny</p>
+                    <h3 class="section-title" style="margin-bottom: 0.2rem;">🌐 360° Virtuální prohlídka</h3>
+                    <p class="doodle-font" style="font-size: 1.25rem; color: var(--brand-green);">Rozhlédni se po naší škole – táhni obrázkem do stran</p>
                 </div>
                 <button class="btn-link btn-secondary" onclick="switchSection('uvod')">🏠 Zpět na přehled</button>
             </div>
 
             <!-- VÝBĚR MÍSTNOSTI -->
             <div class="room-nav-pills" id="roomNavPills">
-                <button class="room-pill active" onclick="switchPanoramaRoom('vestibul', this)">🏛️ Vstupní vestibul (Palackého nám.)</button>
-                <button class="room-pill" onclick="switchPanoramaRoom('telocvicna', this)">🏀 Velká sportovní tělocvična</button>
-                <button class="room-pill" onclick="switchPanoramaRoom('it-ucebna', this)">💻 Počítačová učebna & IT</button>
-                <button class="room-pill" onclick="switchPanoramaRoom('zahrada', this)">🌳 Školní zahrada & Altán (Komenského)</button>
+                <button class="room-pill active" onclick="switchPanoramaRoom('hala', this)">🏓 Společenská hala</button>
+                <button class="room-pill" onclick="switchPanoramaRoom('schodiste', this)">🏛️ Chodba a schodiště</button>
+                <button class="room-pill" onclick="switchPanoramaRoom('atrium', this)">🌳 Šatny u atria</button>
             </div>
-
-            <!-- PANORAMATICKÝ KONTEJNER -->
-            <div class="panorama-container" id="panoramaViewer">
-                <div class="panorama-bg" id="panoramaBg" style="background: radial-gradient(circle at center, #1e3a5f 0%, #0f172a 100%);"></div>
-                <div class="panorama-overlay">
-                    <span style="font-size: 2.5rem; display: block; margin-bottom: 0.4rem;">🔄</span>
-                    <h4 id="panoramaTitle" style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.4rem; color: #ffffff;">Vstupní vestibul – Palackého náměstí</h4>
-                    <p id="panoramaDesc" style="font-size: 0.92rem; color: #cbd5e1; margin-bottom: 1.2rem;">
-                        Historická budova školy s klenbami, školní nástěnkou parlamentu a hlavní schodiště do pater.
-                    </p>
-                    <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;">
-                        <button class="btn-link" onclick="rotatePanorama(-30)">↺ Otočit vlevo</button>
-                        <button class="btn-link btn-orange" onclick="rotatePanorama(30)">↻ Otočit vpravo</button>
-                        <button class="btn-link btn-secondary" onclick="resetPanorama()">⟲ Reset pohledu</button>
-                    </div>
-                </div>
+            <div class="pano-view" id="panoramaViewer">
+                <span class="pano-hint">↔ Táhni myší nebo prstem a rozhlédni se</span>
             </div>
-
+            <h4 id="panoramaTitle" style="font-size: 1.2rem; font-weight: 800; margin: 1rem 0 0.2rem; text-align: center;">Společenská hala</h4>
+            <p id="panoramaDesc" style="font-size: 0.92rem; color: var(--text-muted); text-align: center;">Prostorná hala se stoly, pingpongem a výstavou žákovských prací.</p>
+            <div class="pano-controls">
+                <button class="btn-link" onclick="rotatePanorama(-45)">↺ Otočit vlevo</button>
+                <button class="btn-link btn-orange" onclick="rotatePanorama(45)">↻ Otočit vpravo</button>
+                <button class="btn-link btn-secondary" onclick="togglePanoramaAuto()" id="panoAutoBtn">⏸ Zastavit otáčení</button>
+            </div>
             <div style="margin-top: 1.2rem; font-size: 0.88rem; color: var(--text-muted); text-align: center;">
-                💡 <em>Záběry byly pořízeny 360° fotoaparátem v rámci žákovského projektu multimediální techniky na ZŠ Gutha Jarkovského.</em>
+                💡 <em>Záběry byly pořízeny 360° kamerou ve škole.</em>
             </div>
         </div>
-
         <!-- TAB: VIDEO MEMORIÁL (ZAKOVSKYWEB.CZ) -->
         <div id="video-memorial" class="tab-content">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
@@ -2395,36 +2452,11 @@ V pátek je tu konečně rodičovský ples</div>
                 </div>
             </div>
 
-            <!-- VIDEOARCHIV KARTY -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem;">
-                
-                <div class="media-embed-box" style="aspect-ratio: auto; min-height: 220px; padding: 1.5rem;">
-                    <span class="media-badge">🏃 ATLETIKA</span>
-                    <h4 style="font-size: 1.15rem; font-weight: 800; margin: 0.3rem 0;">Záznam: Memoriál Václava Cífky</h4>
-                    <p style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 1rem;">
-                        Štafetové běhy žáků ZŠ Gutha Jarkovského a slavnostní ceremoniál předávání medailí.
-                    </p>
-                    <button class="btn-link" onclick="alert('Záznam se připravuje v archivu školy.')">▶ Přehrát videozáznam</button>
-                </div>
-
-                <div class="media-embed-box" style="aspect-ratio: auto; min-height: 220px; padding: 1.5rem;">
-                    <span class="media-badge" style="background: #0284c7; border-color: #0369a1;">🎭 ŠKOLNÍ AKADEMIE</span>
-                    <h4 style="font-size: 1.15rem; font-weight: 800; margin: 0.3rem 0;">Vystoupení a rozloučení žáků</h4>
-                    <p style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 1rem;">
-                        Hudební, taneční a divadelní představení deváťáků v kosteleckém kulturním domě.
-                    </p>
-                    <button class="btn-link" onclick="alert('Záznam se načítá v archivu školy.')">▶ Přehrát vystoupení</button>
-                </div>
-
-                <div class="media-embed-box" style="aspect-ratio: auto; min-height: 220px; padding: 1.5rem;">
-                    <span class="media-badge" style="background: #15803d; border-color: #0f5127;">🌱 EKOŠKOLA</span>
-                    <h4 style="font-size: 1.15rem; font-weight: 800; margin: 0.3rem 0;">Dokument: Zelená škola v pohybu</h4>
-                    <p style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 1rem;">
-                        Reportáž školní televize o ptačích budkách, meteostanici na střeše a přírodních projektech.
-                    </p>
-                    <button class="btn-link" onclick="alert('Záznam se načítá v archivu školy.')">▶ Přehrát dokument</button>
-                </div>
-
+            <!-- VIDEOZÁZNAM MEMORIÁLU -->
+            <div class="video-card" style="max-width: 900px; margin: 0 auto;">
+                <video controls preload="metadata" playsinline src="https://www.zakovskyweb.cz/wp-content/uploads/2026/06/Video-memorial-s-guthem.mp4#t=0.5"></video>
+                <h4>🏃 Videozáznam: Memoriál Doc. Dr. V. Cífky</h4>
+                <small>📅 Červen 2026</small>
             </div>
         </div>
 
@@ -2714,7 +2746,7 @@ V pátek je tu konečně rodičovský ples</div>
                 title: 'Meteostanice',
                 icon: '🌤️',
                 section: 'skolni-meteostanice',
-                desc: 'Aktuální meteorologická data přímo ze senzoru na střeše školy.',
+                desc: 'Aktuální počasí v Kostelci nad Orlicí a data ze školní meteostanice.',
                 btnText: 'Zobrazit počasí',
                 btnClass: 'btn-link',
                 keywords: 'meteostanice počasí teplota vlhkost vítr senzor střecha'
@@ -3503,8 +3535,8 @@ V pátek je tu konečně rodičovský ples</div>
                 if (gradeEl) gradeEl.focus();
                 return;
             }
-            if (!weightVal || weightVal <= 0 || weightVal > 20) {
-                alert('Zadejte platnou váhu známky (1–20).');
+            if (!weightVal || weightVal <= 0 || weightVal > 10) {
+                alert('Zadejte platnou váhu známky (1–10).');
                 if (weightEl) weightEl.focus();
                 return;
             }
@@ -3834,64 +3866,114 @@ V pátek je tu konečně rodičovský ples</div>
 
         // 360° VIRTUÁLNÍ PROHLÍDKA
         const PANORAMA_ROOMS = {
-            'vestibul': {
-                title: 'Vstupní vestibul – Palackého náměstí',
-                desc: 'Historická budova školy s klenbami, nástěnkou školního parlamentu a hlavním schodištěm do učeben.',
-                bg: 'radial-gradient(circle at center, #1e3a5f 0%, #0f172a 100%)'
-            },
-            'telocvicna': {
-                title: 'Velká sportovní tělocvična (Palackého)',
-                desc: 'Místo konání florbalových turnajů, gymnastického víceboje a tréninků atletické přípravky.',
-                bg: 'radial-gradient(circle at center, #854d0e 0%, #451a03 100%)'
-            },
-            'it-ucebna': {
-                title: 'Počítačová učebna & IT lab',
-                desc: 'Moderní stanice pro výuku informatiky, robotiky, 3D modelování a tvorbu žákovského webu.',
-                bg: 'radial-gradient(circle at center, #065f46 0%, #022c22 100%)'
-            },
-            'zahrada': {
-                title: 'Školní zahrada & Altán (Komenského)',
-                desc: 'Zelená oáza s ptačí budkou, bylinkovým záhonem a venkovní učebnou pro přírodopis a ekoškoly.',
-                bg: 'radial-gradient(circle at center, #15803d 0%, #052e16 100%)'
-            }
+            hala: { title: 'Společenská hala', desc: 'Prostorná hala se stoly, pingpongem a výstavou žákovských prací.', img: 'https://www.zakovskyweb.cz/wp-content/uploads/2023/03/360_0028_Stitch_XHC-scaled.jpg' },
+            schodiste: { title: 'Chodba a schodiště', desc: 'Historická budova školy s klenutými stropy a hlavním schodištěm.', img: 'https://www.zakovskyweb.cz/wp-content/uploads/2023/03/360_0013_Stitch_XHC-scaled.jpg' },
+            atrium: { title: 'Šatny u atria', desc: 'Barevná chodba se šatními skříňkami a prosklené atrium.', img: 'https://www.zakovskyweb.cz/wp-content/uploads/2023/03/360_0018_Stitch_XHC-scaled.jpg' }
         };
+        let panoOffset = 0, panoAuto = true, panoDrag = null, panoTimer = null;
 
-        let currentPanoramaRotation = 0;
-
+        function applyPanorama() {
+            const v = document.getElementById('panoramaViewer');
+            if (v) v.style.backgroundPosition = panoOffset + 'px 50%';
+        }
         function switchPanoramaRoom(roomId, clickedBtn) {
-            const pills = document.querySelectorAll('#roomNavPills .room-pill');
-            pills.forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('#roomNavPills .room-pill').forEach(p => p.classList.remove('active'));
             if (clickedBtn) clickedBtn.classList.add('active');
-
-            const room = PANORAMA_ROOMS[roomId] || PANORAMA_ROOMS['vestibul'];
-            const titleEl = document.getElementById('panoramaTitle');
-            const descEl = document.getElementById('panoramaDesc');
-            const bgEl = document.getElementById('panoramaBg');
-
-            if (titleEl) titleEl.innerText = room.title;
-            if (descEl) descEl.innerText = room.desc;
-            if (bgEl) {
-                bgEl.style.background = room.bg;
-                currentPanoramaRotation = 0;
-                bgEl.style.transform = 'scale(1) translateX(0px)';
-            }
+            const room = PANORAMA_ROOMS[roomId] || PANORAMA_ROOMS.hala;
+            const v = document.getElementById('panoramaViewer');
+            if (v) v.style.backgroundImage = "url('" + room.img + "')";
+            const t = document.getElementById('panoramaTitle'); if (t) t.innerText = room.title;
+            const d = document.getElementById('panoramaDesc'); if (d) d.innerText = room.desc;
+            panoOffset = 0; applyPanorama();
         }
-
         function rotatePanorama(deg) {
-            currentPanoramaRotation += deg;
-            const bgEl = document.getElementById('panoramaBg');
-            if (bgEl) {
-                bgEl.style.transform = `scale(1.1) translateX(${currentPanoramaRotation * 2}px)`;
-            }
+            const v = document.getElementById('panoramaViewer');
+            const width = v ? v.clientHeight * 2 : 1000; // panorama má poměr 2:1
+            panoOffset -= (deg / 360) * width;
+            applyPanorama();
+        }
+        function resetPanorama() { panoOffset = 0; applyPanorama(); }
+        function togglePanoramaAuto() {
+            panoAuto = !panoAuto;
+            const b = document.getElementById('panoAutoBtn');
+            if (b) b.innerText = panoAuto ? '⏸ Zastavit otáčení' : '▶ Automaticky otáčet';
+        }
+        (function initPanorama() {
+            const v = document.getElementById('panoramaViewer');
+            if (!v) return;
+            switchPanoramaRoom('hala', document.querySelector('#roomNavPills .room-pill'));
+            v.addEventListener('pointerdown', e => { panoDrag = { x: e.clientX, start: panoOffset }; v.classList.add('dragging'); v.setPointerCapture(e.pointerId); });
+            v.addEventListener('pointermove', e => { if (!panoDrag) return; panoOffset = panoDrag.start + (e.clientX - panoDrag.x); applyPanorama(); });
+            const end = () => { panoDrag = null; v.classList.remove('dragging'); };
+            v.addEventListener('pointerup', end); v.addEventListener('pointercancel', end);
+            panoTimer = setInterval(() => {
+                const sec = document.getElementById('virtualni-prohlidka');
+                if (panoAuto && !panoDrag && sec && sec.classList.contains('active')) { panoOffset -= 0.6; applyPanorama(); }
+            }, 30);
+        })();
+
+        // ====== PTAČÍ BUDKA – PŘENOS Z YOUTUBE ======
+        // Až škola zveřejní nový přenos, stačí sem vložit ID videa z YouTube (část za "v=" nebo za "youtu.be/").
+        const BIRD_STREAM_YOUTUBE_ID = 't3A1bLL6OeI';
+        function loadBirdStream(force) {
+            const box = document.getElementById('budkaFrame');
+            const link = document.getElementById('budkaYoutubeLink');
+            if (!box) return;
+            if (link) link.href = 'https://www.youtube.com/watch?v=' + BIRD_STREAM_YOUTUBE_ID;
+            if (box.dataset.loaded && !force) return;
+            box.dataset.loaded = '1';
+            box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + BIRD_STREAM_YOUTUBE_ID +
+                '?rel=0&amp;autoplay=1&amp;mute=1&amp;t=' + Date.now() + '" title="Přenos z ptačí budky" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
         }
 
-        function resetPanorama() {
-            currentPanoramaRotation = 0;
-            const bgEl = document.getElementById('panoramaBg');
-            if (bgEl) {
-                bgEl.style.transform = 'scale(1) translateX(0px)';
+        // ====== METEOSTANICE – ŽIVÁ DATA (Open-Meteo, zdarma, bez klíče) ======
+        function windDirName(deg) {
+            const n = ['severní','severovýchodní','východní','jihovýchodní','jižní','jihozápadní','západní','severozápadní'];
+            return n[Math.round(((deg % 360) / 45)) % 8];
+        }
+        async function loadMeteo() {
+            const status = document.getElementById('meteoStatus');
+            const set = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+            try {
+                if (status) status.innerText = '⏳ Načítám aktuální počasí…';
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=50.1226&longitude=16.2131' +
+                    '&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,wind_speed_10m,wind_direction_10m,pressure_msl' +
+                    '&hourly=pressure_msl&past_hours=3&forecast_hours=1&timezone=Europe%2FPrague';
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const d = await res.json();
+                const c = d.current;
+                const f1 = x => Number(x).toFixed(1).replace('.', ',');
+                set('meteoTemp', f1(c.temperature_2m) + ' °C');
+                set('meteoFeels', 'Pocitová: ' + f1(c.apparent_temperature) + ' °C');
+                set('meteoHumidity', Math.round(c.relative_humidity_2m) + ' %');
+                set('meteoDew', 'Rosný bod: ' + f1(c.dew_point_2m) + ' °C');
+                set('meteoWind', Math.round(c.wind_speed_10m) + ' km/h');
+                set('meteoWindDir', 'Směr: ' + windDirName(c.wind_direction_10m));
+                set('meteoPressure', Math.round(c.pressure_msl) + ' hPa');
+                const hp = (d.hourly && d.hourly.pressure_msl) || [];
+                const diff = hp.length ? c.pressure_msl - hp[0] : 0;
+                set('meteoTrend', diff > 1 ? 'Tendence: stoupá ↗' : diff < -1 ? 'Tendence: klesá ↘' : 'Tendence: stabilní →');
+                const time = new Date(c.time).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+                if (status) status.innerText = '✅ Aktuální počasí pro Kostelec nad Orlicí, aktualizováno v ' + time + '. Přesná data ze školní stanice najdeš na odkazu níže.';
+            } catch (e) {
+                if (status) status.innerText = '⚠️ Počasí se nepodařilo načíst (zkontroluj připojení k internetu). Data ze školní stanice najdeš na odkazu níže.';
             }
         }
+        loadMeteo();
+        setInterval(loadMeteo, 10 * 60 * 1000);
+
+        // Při přepnutí sekce zastavit přehrávaná videa a načíst budku až při otevření
+        (function wrapSwitchSection() {
+            const original = switchSection;
+            switchSection = function (sectionId) {
+                document.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
+                const r = original.apply(this, arguments);
+                if (sectionId === 'ptaci-budka') loadBirdStream(false);
+                if (sectionId !== 'ptaci-budka') { const b = document.getElementById('budkaFrame'); if (b) { b.innerHTML = ''; delete b.dataset.loaded; } }
+                return r;
+            };
+        })();
 
         // NEKLIKAT! – HUMORNÁ ŽÁKOVSKÁ REAKCE & NÁHODNÝ JUMPSCARE (MAX DO 30 KLIKŮ)
         let neklikatCount = 0;
